@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id">
-    <head>
+<head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Untuk Kamu 💜</title>
@@ -613,6 +613,45 @@
                 });
             })();
         </script>
-        <audio id="bgMusic" src="https://cdn.jsdelivr.net/gh/sheess17/perpus@main/lagu.mp3" autoplay loop>
+        <audio id="bgMusic" src="https://cdn.jsdelivr.net/gh/sheess17/perpus@main/lagu.mp3" loop></audio>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const music = document.getElementById('bgMusic');
+  music.volume = 0.6;
+
+  const unlockAudio = () => {
+    music.play().catch(() => {
+      if (!document.getElementById('audio-unlock')) {
+        const btn = document.createElement('button');
+        btn.id = 'audio-unlock';
+        btn.textContent = 'Klik untuk aktifkan musik';
+        Object.assign(btn.style, {
+          position: 'fixed',
+          bottom: '20px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 9999,
+          padding: '10px 15px',
+          background: '#8b5cf6',
+          color: '#fff',
+          border: 'none',
+          borderRadius: '5px',
+          cursor: 'pointer'
+        });
+        btn.onclick = () => {
+          btn.remove();
+          music.play();
+        };
+        document.body.appendChild(btn);
+      }
+    });
+  };
+
+  unlockAudio();
+
+  document.addEventListener('click', () => {
+    if (music.paused) music.play();
+  }, { once: true });
+});
     </body>
 </html>
