@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Untuk Kamu 💜</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            body {
+                font-family: "Poppins", sans-serif;
+                background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 35%, #6d28d9 70%, #a78bfa 100%);
+                background-attachment: fixed;
+                overflow: hidden;
+                perspective: 1000px;
+            }
+
+            @keyframes denyutGlow {
+                0%, 100% {
+                    box-shadow: 0 0 25px 4px rgba(168, 85, 247, 0.55), 0 0 60px 12px rgba(124, 58, 237, 0.35);
+                }
+                50% {
+                    box-shadow: 0 0 35px 8px rgba(192, 132, 252, 0.75), 0 0 90px 20px rgba(139, 92, 246, 0.5);
+                }
+            }
+
+            .kartu-romantis {
+                position: relative;
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.97), rgba(245, 240, 255, 0.95));
+                border: 2px solid rgba(168, 85, 247, 0.5);
+                backdrop-filter: blur(4px);
+                border-radius: 24px;
+                padding: 2rem;
+                perspective: 1000px;
+                transform-style: preserve-3d;
+            }
+
+            .kartu-kertas {
+                background: #fffdf7;
+                background-image:
+                    repeating-linear-gradient(
+                        180deg,
+                        transparent 0px,
+                        transparent 31px,
+                        rgba(139, 92, 246, 0.18) 31px,
+                        rgba(139, 92, 246, 0.18) 32px
+                    ),
+                    linear-gradient(90deg, transparent 38px, rgba(217, 70, 239, 0.35) 38px, rgba(217, 70, 239, 0.35) 40px, transparent 40px);
+                background-position: 0 1rem, 0 0;
+                border: 1px solid rgba(168, 85, 247, 0.35);
+                border-radius: 6px 18px 18px 6px !important;
+                box-shadow:
+                    0 18px 34px rgba(46, 16, 101, 0.35),
+                    0 3px 8px rgba(46, 16, 101, 0.2),
+                    inset 0 0 60px rgba(233, 213, 255, 0.35);
+            }
+
+            .kartu-romantis::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                z-index: -1;
+                animation: denyutGlow 3s ease-in-out infinite;
+                pointer-events: none;
+            }
+
+            .judul-sayang {
+                font-family: "Great Vibes", cursive;
+                background: linear-gradient(90deg, #7c3aed, #c026d3, #8b5cf6);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
+            }
+
+            .btn-ungu {
+                background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+                box-shadow: 0 6px 18px rgba(109, 40, 217, 0.45);
+                border-radius: 16px;
+                color: white;
+                padding: 0.8rem 1.5rem;
+                font-family: "Poppins", sans-serif;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+            .btn-ungu:hover {
+                background: linear-gradient(135deg, #7c3aed, #4c1d95);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(109, 40, 217, 0.5);
+            }
+
+            @keyframes melayang {
+                0% { transform: translateY(0) scale(1); opacity: 0; }
+                15% { opacity: 0.7; }
+                85% { opacity: 0.7; }
+                100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+            }
+
+            .hati-latar {
+                position: fixed;
+                bottom: -60px;
+                font-size: 28px;
+                color: rgba(233, 213, 255, 0.55);
+                pointer-events: none;
+                z-index: 9999;
+                animation: melayang linear infinite;
+            }
+
+            @keyframes ayunTirai {
+                0%, 100% { transform: rotate(-0.6deg); }
+                50% { transform: rotate(0.6deg); }
+            }
+            
+            .tirai-samping {
+                position: fixed;
+                top: -2px;
+                height: 100vh;
+                width: clamp(64px, 11vw, 170px);
+                z-index: 10000;
+                pointer-events: none;
+                transform-origin: top center;
+                background: repeating-linear-gradient(
+                    90deg,
+                    #3b0764 0px,
+                    #4c1d95 8px,
+                    #6d28d9 20px,
+                    #a78bfa 30px,
+                    #6d28d9 40px,
+                    #4c1d95 52px,
+                    #3b0764 60px
+                );
+                animation: ayunTirai 7s ease-in-out infinite;
+            }
+            .tirai-samping.kiri {
+                left: 0;
+                box-shadow: inset -22px 0 45px rgba(30, 27, 75, 0.6), 6px 0 22px rgba(30, 27, 75, 0.35);
+                border-radius: 0 0 45% 0 / 0 0 12% 0;
+            }
+            .tirai-samping.kanan {
+                right: 0;
+                box-shadow: inset 22px 0 45px rgba(30, 27, 75, 0.6), -6px 0 22px rgba(30, 27, 75, 0.35);
+                border-radius: 0 0 0 45% / 0 0 0 12%;
+                animation-delay: -3.5s;
+            }
+                        .tirai-samping::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 58px;
+                background: radial-gradient(circle at 50% 0%, #3b0764 0 28px, transparent 29px) repeat-x;
+                background-size: 56px 56px;
+            }
+
+            .btn-pill {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 9999px;
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.16em;
+                transition: all 0.2s ease;
+            }
+            .btn-pill-primary {
+                background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+                color: white;
+                box-shadow: 0 4px 14px rgba(109, 40, 217, 0.45);
+                padding: 0.5rem 1rem;
+            }
+            .btn-pill-primary:hover {
+                background: linear-gradient(135deg, #7c3aed, #4c1d95);
+                transform: translateY(-1px);
+                box-shadow: 0 6px 20px rgba(109, 40, 217, 0.5);
+            }
+            .btn-pill-secondary {
+                background: white;
+                color: #5f6f59;
+                border: 1px solid rgba(177, 151, 121, 0.2);
+                padding: 0.5rem 1rem;
+            }
+            .btn-pill-secondary:hover {
+                background: white;
+            }
+            .transform-rotate-1 {
+                transform: rotate(1deg);
+            }
+            .confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; }
+            canvas { pointer-events: none; z-index: 100000 !important; }
+
+            /* ==== Layar Bouquet (tanpa kartu, fullscreen) ==== */
+            .bouquet-layar {
+                position: fixed;
+                inset: 0;
+                z-index: 100003;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+                padding: 1.5rem;
+                overflow: auto;
+                background: radial-gradient(circle at 50% 20%, rgba(109, 40, 217, 0.55), rgba(30, 27, 75, 0.85) 70%);
+                backdrop-filter: blur(3px);
+            }
+            .bouquet-panggung {
+                position: relative;
+                width: clamp(300px, 72vw, 440px);
+                height: clamp(420px, 82vh, 560px);
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                animation: masukPanggung 0.7s ease both;
+            }
+            @keyframes masukPanggung {
+                from { opacity: 0; transform: translateY(30px) scale(0.92); }
+                to   { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .bouquet-tangkai-layer {
+                position: absolute;
+                bottom: 285px;
+                left: 50%;
+                width: 0;
+                height: 0;
+                z-index: 30;
+            }
+            #tangkaiLayer {
+                bottom: 40px;
+                z-index: 25;
+            }
+            .bouquet-stem {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 4px;
+                border-radius: 4px;
+                background: linear-gradient(180deg, #4ade80 0%, #22c55e 45%, #15803d 100%);
+                transform-origin: bottom center;
+                box-shadow: 1px 0 2px rgba(0, 0, 0, 0.15);
+                transform: translateX(-50%);
+            }
+            .bouquet-kertas {
+                position: absolute;
+                bottom: 0;
+                width: 300px;
+                height: 300px;
+                clip-path: polygon(0% 0%, 100% 0%, 74% 100%, 26% 100%);
+                background: linear-gradient(160deg, #e9d5ff 0%, #f5d0fe 45%, #c4b5fd 100%);
+                box-shadow: 0 18px 40px rgba(30, 27, 75, 0.45), inset 0 0 60px rgba(255, 255, 255, 0.4);
+                border-radius: 4px 4px 10px 10px;
+                z-index: 20;
+            }
+            .bouquet-kertas::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 70%;
+                height: 100%;
+                background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), transparent 60%);
+                clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%);
+                opacity: 0.7;
+            }
+            .bouquet-pita {
+                position: absolute;
+                bottom: 34px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 46px;
+                z-index: 45;
+                filter: hue-rotate(-18deg) saturate(1.6) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+            }
+            .bunga-pos {
+                position: absolute;
+                will-change: transform;
+            }
+            .bunga-item {
+                display: block;
+                font-size: 72px;
+                line-height: 0.9;
+                filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+            }
+            #hasilLayar {
+                justify-content: flex-start;
+                padding-top: 1.5rem;
+            }
+            .hasil-slot {
+                display: flex;
+                justify-content: center;
+                width: 100%;
+                transform: scale(0.9);
+                transform-origin: top center;
+                margin-bottom: -2.5rem;
+            }
+            .box-pesan-putih {
+                position: relative;
+                z-index: 2;
+                background: #ffffff;
+                border: 1px solid rgba(168, 85, 247, 0.35);
+                border-radius: 20px;
+                padding: 1.25rem 1.5rem;
+                width: min(20rem, 88vw);
+                text-align: center;
+                box-shadow: 0 16px 34px rgba(30, 27, 75, 0.45), 0 0 30px rgba(168, 85, 247, 0.25);
+            }
+
+            /* ==== Player Spotify kompak (fixed bawah) ==== */
+            .player-spotify {
+                position: fixed;
+                left: 50%;
+                bottom: 12px;
+                transform: translateX(-50%);
+                width: min(560px, 90vw);
+                z-index: 100002;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(30, 27, 75, 0.55), 0 0 24px rgba(168, 85, 247, 0.45);
+            }
+            .player-spotify iframe {
+                display: block;
+                border: 0;
+                width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+        @media (max-width: 600px) {
+  .kartu-romantis { width: 95vw; max-width: 90vw; padding: 0.75rem; }
+  .judul-sayang { font-size: 1.5rem; }
+  .btn-ungu, .btn-pill-primary { font-size: 0.95rem; padding: 0.6rem 1rem; }
+  .btn-pill-secondary { font-size: 0.85rem; padding: 0.5rem 0.8rem; }
+  .tirai-samping { height: 80vh; }
+  .hati-latar { font-size: 1.5rem; }
+  .confetti-canvas { width: 100%; height: 100%; }
+  .bouquet-layar { padding: 0.75rem 0.75rem 4.5rem; justify-content: flex-start; }
+  .bouquet-panggung { height: 52vh; width: 90vw; }
+  .bunga-item { font-size: 64px; }
+  .btn-ungu { font-size: 0.9rem; }
+  .btn-pill-primary { font-size: 0.9rem; }
+}
+        </style>
+    </head>
+    <body class="flex justify-center h-screen items-center">
+
+        <div id="hatiLatar"></div>
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+        <div class="tirai-samping kiri"></div>
+        <div class="tirai-samping kanan"></div>
+
+        <div class="kartu-romantis animate__animated px-10 py-8 rounded-3xl text-center w-80 m-8" id="kartu" style="z-index: 10002;">
+            <div class="text-3xl mb-1">💜</div>
+            <h1 class="judul-sayang text-5xl leading-tight animate__animated animate__pulse animate__infinite">Hai Sayang</h1>
+            <p class="text-purple-700/80 text-sm mt-1 font-light">ada sesuatu buat kamu...</p>
+            <button class="btn-ungu p-3 text-white rounded-full mt-6 transition ease-in w-full font-medium" onclick="ubahKartu()">KLIK AKU DONG</button>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@4.4.0/tsparticles.confetti.bundle.min.js"></script>
+        <script>
+            const PALET_UNGU = ["#a78bfa", "#c084fc", "#8b5cf6", "#e9d5ff", "#d946ef"];
+            const kartu = document.getElementById("kartu");
+
+            (function() {
+                const wadah = document.getElementById("hatiLatar");
+                for (let i = 0; i < 14; i++) {
+                    const hati = document.createElement("div");
+                    hati.className = "hati-latar";
+                    hati.textContent = Math.random() > 0.5 ? "💜" : "💟";
+                    hati.style.left = Math.random() * 100 + "vw";
+                    hati.style.animationDuration = (8 + Math.random() * 10) + "s";
+                    hati.style.animationDelay = Math.random() * 8 + "s";
+                    hati.style.fontSize = (16 + Math.random() * 26) + "px";
+                    wadah.appendChild(hati);
+                }
+            })();
+
+            confetti({
+                particleCount: 200,
+                spread: 90,
+                ticks: 1500,
+                origin: { y: 0.9 },
+                startVelocity: 50,
+                decay: 0.9,
+                gravity: -0.1,
+                scalar: 2,
+                shapes: ["heart"],
+                colors: PALET_UNGU,
+            });
+
+            function growIya(btn) {
+                let tekan = (parseInt(btn.dataset.tekan, 10) || 0) + 1;
+                btn.dataset.tekan = tekan;
+                let newScale = Math.min(tekan + 1, 6);
+                btn.style.transition = "transform 0.3s ease";
+                btn.style.transform = `scale(${newScale})`;
+                if (tekan >= 7) {
+                    btn.disabled = true;
+                    btn.style.pointerEvents = "none";
+                    sesiBouquet();
+                }
+            }
+
+            let isiBucket = [];
+            const SPOTS_BUNGA = [
+                [0, -50], [-34, -38], [34, -38], [-66, -28], [66, -28],
+                [-96, -20], [96, -20], [-122, -15], [122, -15], [0, -62]
+            ];
+
+            function siapkanTangkai() {
+                const layer = document.getElementById("tangkaiLayer");
+                if (!layer) return;
+                layer.innerHTML = "";
+                const dasarBucket = 245; // jarak ujung bawah bucket ke titik bunga (285 - 40)
+                SPOTS_BUNGA.forEach(([x, y], i) => {
+                    const rise = dasarBucket - y;
+                    const len = Math.hypot(x, rise);
+                    const deg = Math.atan2(x, rise) * 180 / Math.PI;
+                    const stem = document.createElement("div");
+                    stem.className = "bouquet-stem";
+                    stem.dataset.index = i;
+                    stem.style.height = len.toFixed(1) + "px";
+                    stem.style.transform = `translateX(-50%) rotate(${deg.toFixed(1)}deg)`;
+                    layer.appendChild(stem);
+                });
+            }
+            function resetBouquet() {
+                isiBucket = [];
+                const container = document.getElementById("bungaDalamBucket");
+                if (container) container.innerHTML = "";
+                const layer = document.getElementById("tangkaiLayer");
+                if (layer) layer.innerHTML = "";
+                document.getElementById("countBunga").textContent = 0;
+                document.getElementById("btnSelesaiBouquet").classList.add("hidden");
+                siapkanTangkai();
+            }
+            function sesiBouquet() {
+                kartu.classList.remove("animate__flipInX", "animate__flipInY", "animate__flipOutX", "animate__flipOutY");
+                void kartu.offsetWidth;
+                kartu.classList.add("animate__flipOutY");
+                kartu.addEventListener("animationend", function onOut(e) {
+                    if (e.animationName !== "flipOutY") return;
+                    kartu.removeEventListener("animationend", onOut);
+                    kartu.classList.remove("animate__flipOutY");
+                    kartu.style.display = "none";
+
+                    const layar = document.createElement("div");
+                    layar.id = "bouquetLayar";
+                    layar.className = "bouquet-layar";
+                    layar.innerHTML = `
+                        <h1 class="font-bold text-white text-lg drop-shadow-md">Buat Bucket Bunga Kamu 💐</h1>
+                        <p class="text-[11px] text-purple-200 mb-1">Pilih bunga (maks 10): <span id="countBunga">0</span>/10</p>
+                        <div class="flex flex-wrap gap-2 justify-center mb-2">
+                            <button onclick="tambahBunga('🪷')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">🪷</span><span class="text-[12px] text-purple-100">Lily</span></button>
+                            <button onclick="tambahBunga('🪻')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">🪻</span><span class="text-[12px] text-purple-100">Hyacinth</span></button>
+                            <button onclick="tambahBunga('💜')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">💜</span><span class="text-[12px] text-purple-100">Ungu</span></button>
+                            <button onclick="tambahBunga('🌹')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">🌹</span><span class="text-[12px] text-purple-100">Mawar</span></button>
+                            <button onclick="tambahBunga('🌷')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">🌷</span><span class="text-[12px] text-purple-100">Tulip</span></button>
+                            <button onclick="tambahBunga('🌸')" class="flex flex-col items-center hover:scale-110 transition bg-white/10 rounded-xl px-2 py-1"><span class="text-5xl">🌸</span><span class="text-[12px] text-purple-100">Sakura</span></button>
+                        </div>
+
+                        <div class="bouquet-panggung">
+                            <div id="tangkaiLayer" class="bouquet-tangkai-layer"></div>
+                            <div class="bouquet-kertas"></div>
+                            <div id="bungaDalamBucket" class="bouquet-tangkai-layer"></div>
+                            <div class="bouquet-pita">🎀</div>
+                        </div>
+
+                        <div class="flex justify-center gap-3 mt-2">
+                             <button type="button" class="btn-pill btn-pill-secondary px-5 py-1.5 text-xs" onclick="resetBouquet()">Reset</button>
+                             <button id="btnSelesaiBouquet" type="button" class="btn-pill btn-pill-primary px-5 py-1.5 text-xs hidden" onclick="selesaiBouquet()">Next</button>
+                        </div>
+                    `;
+                    document.body.appendChild(layar);
+                    siapkanTangkai();
+                });
+            }
+
+            function tambahBunga(emoji) {
+                if (isiBucket.length >= 10) return;
+                isiBucket.push(emoji);
+                const container = document.getElementById("bungaDalamBucket");
+                
+                const n = isiBucket.length;
+                // Bunga ditaruh tepat di ujung tangkai patokan
+                const spot = SPOTS_BUNGA[(n - 1) % SPOTS_BUNGA.length];
+
+                const wrap = document.createElement("span");
+                wrap.className = "bunga-pos";
+                wrap.style.left = spot[0].toFixed(1) + "px";
+                wrap.style.top = spot[1].toFixed(1) + "px";
+                wrap.style.transform = `translate(-50%, -50%) rotate(${(Math.random() * 20 - 10).toFixed(0)}deg)`;
+
+                const span = document.createElement("span");
+                span.textContent = emoji;
+                span.className = "bunga-item animate__animated animate__bounceIn";
+                span.style.margin = "0";
+                // Bunganya lebih besar
+                span.style.fontSize = "96px";
+                wrap.appendChild(span);
+                container.appendChild(wrap);
+                
+                document.getElementById("countBunga").textContent = isiBucket.length;
+                if (isiBucket.length > 0) {
+                    document.getElementById("btnSelesaiBouquet").classList.remove("hidden");
+                }
+            }
+
+            function selesaiBouquet() {
+                const adaLily = isiBucket.includes("🪷");
+                if (!adaLily) {
+                    alert("Bouquet-nya harus ada bunga Lily dulu ya 🪷");
+                    return;
+                }
+                ubahKartu3();
+            }
+
+            function ubahKartu() {
+                kartu.classList.add("animate__flipOutX");
+                kartu.addEventListener("animationend", function onOut(e) {
+                    if (e.animationName !== "flipOutX") return;
+                    kartu.classList.remove("animate__flipOutX");
+                    kartu.classList.add("animate__flipInX");
+                    kartu.classList.add("kartu-kertas");
+                    kartu.innerHTML = '<h1 class="font-semibold text-wrap text-purple-800">Maaf yaaaa kalo kemarin kata kata aku bikin kamu tambah badmood, aku gak bermaksud gitu cantikkk, kamu capee kenapaaa ceritaa atuhhh jangan di keep sendiriii jadinya beban ke kamunyaaa</h1><button class="btn-ungu p-2 text-white rounded-full mt-5 transition ease-in w-full" onclick="ubahKartu2()">KLIK AKU LAGI DONG</button>';
+                    confetti({ particleCount: 75, spread: 100, ticks: 2000, origin: { y: 0.1 }, startVelocity: 150, decay: 0.9, gravity: 1, scalar: 9, shapes: ["heart"], colors: PALET_UNGU });
+                });
+            }
+
+            function ubahKartu2() {
+                kartu.classList.add("animate__flipOutY");
+                kartu.addEventListener("animationend", function onOut(e) {
+                    if (e.animationName !== "flipOutY") return;
+                    kartu.removeEventListener("animationend", onOut);
+                    kartu.classList.remove("animate__flipOutY");
+                    kartu.classList.add("animate__flipInY");
+                    kartu.classList.remove("kartu-kertas");
+                    kartu.innerHTML = '<h1 class="font-semibold text-wrap text-purple-800">Maafin akuu yaaa</h1><div class="flex gap-3 justify-center mt-5"><button class="btn-ungu p-2 text-white rounded-full w-27" id="btnIya" data-scale="1" onclick="growIya(this)">IYAA</button><button id="btnGak" class="p-2 bg-fuchsia-600 text-white rounded-full w-27 animate__animated" onclick="this.classList.remove(\'animate__shakeX\'); void this.offsetWidth; this.classList.add(\'animate__shakeX\')">GAK!</button></div>';
+                });
+            }
+
+            function ubahKartu3() {
+                const layar = document.getElementById("bouquetLayar");
+                const stage = layar ? layar.querySelector(".bouquet-panggung") : null;
+                if (layar) layar.remove();
+                kartu.style.display = "none";
+                confetti({ particleCount: 200, spread: 90, ticks: 1500, origin: { y: 0.9 }, startVelocity: 50, decay: 0.9, gravity: -0.1, scalar: 2, shapes: ["heart"], colors: PALET_UNGU });
+
+                const hasil = document.createElement("div");
+                hasil.id = "hasilLayar";
+                hasil.className = "bouquet-layar";
+                hasil.innerHTML = `
+                    <div id="slotHasilBucket" class="hasil-slot"></div>
+                    <div class="box-pesan-putih">
+                        <div class="text-4xl mb-1 animate__animated animate__pulse animate__infinite">💜</div>
+                        <h1 class="judul-sayang text-4xl font-bold text-center">I love youu Cantikkk!</h1>
+                        <p class="mt-2 text-sm text-purple-700/80">beres dehhh....</p>
+                    </div>
+                    <button class="btn-ungu p-2 text-white rounded-full mt-1 w-64 transition ease-in" onclick="ulangDariAwal()">ULANGI DARI AWAL</button>
+                `;
+                document.body.appendChild(hasil);
+                if (stage) {
+                    document.getElementById("slotHasilBucket").appendChild(stage);
+                }
+            }
+
+            function ulangDariAwal() {
+                setTimeout(function() { location.reload(); }, 1000);
+            }
+
+            let klikCounter = 0;
+            function refresh() {
+                klikCounter++;
+                if (klikCounter === 1) {
+                    alert("AWWWWWWW, btw ini bukan tombolnya hehe, coba pencet lagi");
+                } else {
+                    alert("tombolnya di bunga 💜");
+                }
+            }
+
+            function refresh2() {
+                alert("Di bilang bukan ini tombolnya 😢");
+            }
+
+            function pindahRandom(btn) {
+                let randomX = (Math.random() - 0.5) * 150;
+                let randomY = (Math.random() - 0.5) * 100;
+                btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            }
+
+            (function() {
+                const bgMusic = document.getElementById("bgMusic");
+                if (!bgMusic) return;
+                bgMusic.volume = 0.6;
+                bgMusic.play().catch(function() {
+                    const mulai = function() {
+                        bgMusic.play().catch(function() {});
+                        document.removeEventListener("click", mulai);
+                        document.removeEventListener("touchstart", mulai);
+                    };
+                    document.addEventListener("click", mulai);
+                    document.addEventListener("touchstart", mulai);
+                });
+            })();
+        </script>
+        <audio id="bgMusic" src="https://cdn.jsdelivr.net/gh/sheess17/perpus@main/lagu.mp3" autoplay loop>
+    </body>
+</html>
